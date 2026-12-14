@@ -3,7 +3,6 @@
    ============================================================ */
 
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
 /* ── Design Tokens ── */
 :root {
@@ -537,8 +536,7 @@ header.scrolled .logo img {
   font-size: clamp(2rem, 5vw, 3.6rem);
   color: var(--text-light);
   margin-bottom: 20px;
-  animation: fadeInUp 0.8s ease forwards;
-  opacity: 0;
+  animation: subirSuave 0.8s ease both;
   letter-spacing: -0.3px;
 }
 
@@ -546,9 +544,8 @@ header.scrolled .logo img {
   font-size: clamp(0.95rem, 1.5vw, 1.2rem);
   color: rgba(253, 251, 247, 0.88);
   margin-bottom: 36px;
-  animation: fadeInUp 1s ease forwards;
+  animation: subirSuave 1s ease both;
   animation-delay: 0.15s;
-  opacity: 0;
   font-weight: 300;
   max-width: 600px;
   margin-left: auto;
@@ -2804,3 +2801,9 @@ footer {
   color: var(--accent-gold);
 }
 
+
+/* Entrada del título de portada sin partir invisible: así Google mide bien la carga */
+@keyframes subirSuave {
+  from { transform: translateY(24px); }
+  to { transform: none; }
+}
